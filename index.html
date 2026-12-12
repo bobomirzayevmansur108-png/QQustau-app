@@ -1,1 +1,385 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usta Mansur — Qong'irot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: #f7fbe7;
+      color: #162008;
+      padding: 16px;
+      padding-bottom: 36px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .lang-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      background: #ffffff;
+      color: #162008;
+      border: 2px solid #b9dc2f;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #d4f438;
+      border-color: #6b8e00;
+      color: #111a05;
+    }
+
+    .hero {
+      background: #e6fa63;
+      border: 2px solid #8cb800;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #162008;
+      color: #e6fa63;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: #111a05;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #1f2d0b;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: #162008;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .service-btn {
+      width: 100%;
+      text-align: left;
+      background: #d9f93b;
+      color: #111a05;
+      border: 2px solid #82ab00;
+      border-radius: 12px;
+      padding: 16px 16px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-btn:active,
+    .service-btn.selected {
+      background: #b8e800;
+      border-color: #4f6b00;
+    }
+
+    .arrow {
+      font-size: 20px;
+      font-weight: 900;
+      margin-left: 10px;
+    }
+
+    .contact-box {
+      background: #ffffff;
+      border: 3px solid #82ab00;
+      border-radius: 14px;
+      padding: 18px 16px;
+    }
+
+    .contact-master {
+      font-size: 22px;
+      font-weight: 900;
+      color: #111a05;
+      margin-bottom: 4px;
+    }
+
+    .contact-place {
+      font-size: 16px;
+      font-weight: 700;
+      color: #36490e;
+      margin-bottom: 12px;
+    }
+
+    .selected-service-tag {
+      background: #effd96;
+      border: 2px solid #9ac700;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #111a05;
+      margin-bottom: 14px;
+    }
+
+    .note-text {
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #2b3a0d;
+      margin-bottom: 14px;
+    }
+
+    .action-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 16px 14px;
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      border: 2px solid #162008;
+    }
+
+    .call-btn {
+      background: #c8f51b;
+      color: #111a05;
+    }
+
+    .tg-btn {
+      background: #162008;
+      color: #e6fa63;
+    }
+
+    .footer-info {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #465c14;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" onclick="setLang('uz')">O‘zbekcha</button>
+      <button type="button" class="lang-btn" onclick="setLang('kk')">Қазақша</button>
+      <button type="button" class="lang-btn" onclick="setLang('kaa')">Qaraqalpaqsha</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-badge" id="badgeText">QONG‘IROT • QORAQALPOG‘ISTON</div>
+      <h1 id="heroTitle">Usta Mansur — Uy-joy ta’miri</h1>
+      <p id="heroSubtitle">Kerakli ish turini tanlang va ustaga to‘g‘ridan-to‘g‘ri bog‘laning.</p>
+    </div>
+
+    <div class="section-title" id="servicesTitle">Xizmat yo‘nalishlari</div>
+    <div class="services-grid" id="servicesList"></div>
+
+    <div class="contact-box" id="contactBox">
+      <div class="contact-master" id="masterName">Usta Mansur</div>
+      <div class="contact-place" id="masterPlace">Qong‘irot tumani, Qoraqalpog‘iston</div>
+      <div class="selected-service-tag" id="selectedServiceBox">Tanlangan ish: Santexnika</div>
+      <p class="note-text" id="noteText">Ish hajmi va sharoiti joyida kelishiladi. Telefon yoki Telegram orqali bevosita bog‘laning.</p>
+      <a class="action-btn call-btn" id="callBtn" href="tel:+998939703088">Qo‘ng‘iroq qilish: +998939703088</a>
+      <a class="action-btn tg-btn" id="tgBtn" href="https://t.me/+998939703088" target="_blank" rel="noopener">Telegram orqali yozish</a>
+    </div>
+
+    <div class="footer-info" id="footerText">Usta Mansur • +998939703088</div>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    const translations = {
+      uz: {
+        badge: "QONG‘IROT • QORAQALPOG‘ISTON",
+        title: "Usta Mansur — Uy-joy ta’miri",
+        subtitle: "Kerakli ish turini tanlang va ustaga to‘g‘ridan-to‘g‘ri bog‘laning.",
+        servicesTitle: "Xizmat yo‘nalishlari",
+        masterName: "Usta Mansur",
+        masterPlace: "Qong‘irot tumani, Qoraqalpog‘iston",
+        selectedPrefix: "Tanlangan ish: ",
+        note: "Ish hajmi va sharoiti joyida kelishiladi. Telefon yoki Telegram orqali bevosita bog‘laning.",
+        callBtn: "Qo‘ng‘iroq qilish: +998939703088",
+        tgBtn: "Telegram orqali bog‘lanish",
+        footer: "Usta Mansur • Qong‘irot • +998939703088",
+        services: [
+          "Santexnika",
+          "Kafel",
+          "Pol",
+          "Patalok",
+          "Gipsakardon",
+          "Stiyashka",
+          "Malyarchik",
+          "Shifer",
+          "Shkaturka",
+          "Fundament",
+          "Eshik va oyna",
+          "Plotnik",
+          "Elektrik",
+          "Svarchik",
+          "Kladka",
+          "Aboy"
+        ]
+      },
+      kk: {
+        badge: "ҚОҢЫРАТ • ҚАРАҚАЛПАҚСТАН",
+        title: "Шебер Мансұр — Үй жөндеу",
+        subtitle: "Қажетті жұмыс түрін таңдап, шебермен тікелей хабарласыңыз.",
+        servicesTitle: "Қызмет түрлері",
+        masterName: "Шебер Мансұр",
+        masterPlace: "Қоңырат ауданы, Қарақалпақстан",
+        selectedPrefix: "Таңдалған жұмыс: ",
+        note: "Жұмыс көлемі мен шарттары орнында келісіледі. Телефон немесе Telegram арқылы тікелей хабарласыңыз.",
+        callBtn: "Қоңырау шалу: +998939703088",
+        tgBtn: "Telegram арқылы жазу",
+        footer: "Шебер Мансұр • Қоңырат • +998939703088",
+        services: [
+          "Сантехника",
+          "Кафель",
+          "Еден (пол)",
+          "Төбе (потолок)",
+          "Гипсокартон",
+          "Стяжка",
+          "Малярлық жұмыс",
+          "Шифер",
+          "Сылақ (штукатурка)",
+          "Іргетас (фундамент)",
+          "Есік және терезе",
+          "Ағаш шебері (плотник)",
+          "Электрик",
+          "Дәнекерлеуші (сварщик)",
+          "Қалау (кладка)",
+          "Тұсқағаз (обой)"
+        ]
+      },
+      kaa: {
+        badge: "QOŃIRAT • QARAQALPAQSTAN",
+        title: "Sheber Mansur — Úy ońlaw",
+        subtitle: "Kerekli jumıs túrin saylań hám sheber menen tikkeley baylanısıń.",
+        servicesTitle: "Xızmet baǵdarları",
+        masterName: "Sheber Mansur",
+        masterPlace: "Qońırat rayonı, Qaraqalpaqstan",
+        selectedPrefix: "Saylanǵan jumıs: ",
+        note: "Jumıs kólemi hám shártleri ornında kelisiledi. Telefon yamasa Telegram arqalı tikkeley baylanısıń.",
+        callBtn: "Qońıraw etiw: +998939703088",
+        tgBtn: "Telegram arqalı jazıw",
+        footer: "Sheber Mansur • Qońırat • +998939703088",
+        services: [
+          "Santexnika",
+          "Kafel",
+          "Pol",
+          "Potolok",
+          "Gipsokarton",
+          "Stiyashka",
+          "Malyarlıq jumıs",
+          "Shifer",
+          "Shkaturka",
+          "Fundament",
+          "Esik hám aynalar",
+          "Plotnik",
+          "Elektrik",
+          "Svarshchik",
+          "Kladka",
+          "Oboy"
+        ]
+      }
+    };
+
+    let currentLang = "uz";
+    let selectedIndex = 0;
+
+    function renderAll() {
+      const t = translations[currentLang];
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll(".lang-btn").forEach((btn, idx) => {
+        const codes = ["uz", "kk", "kaa"];
+        btn.classList.toggle("active", codes[idx] === currentLang);
+      });
+
+      document.getElementById("badgeText").textContent = t.badge;
+      document.getElementById("heroTitle").textContent = t.title;
+      document.getElementById("heroSubtitle").textContent = t.subtitle;
+      document.getElementById("servicesTitle").textContent = t.servicesTitle;
+      document.getElementById("masterName").textContent = t.masterName;
+      document.getElementById("masterPlace").textContent = t.masterPlace;
+      document.getElementById("noteText").textContent = t.note;
+      document.getElementById("callBtn").textContent = t.callBtn;
+      document.getElementById("tgBtn").textContent = t.tgBtn;
+      document.getElementById("footerText").textContent = t.footer;
+
+      const listEl = document.getElementById("servicesList");
+      listEl.innerHTML = "";
+
+      t.services.forEach((serviceName, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "service-btn" + (idx === selectedIndex ? " selected" : "");
+        btn.innerHTML = `<span>${serviceName}</span><span class="arrow">›</span>`;
+        btn.onclick = () => {
+          selectedIndex = idx;
+          renderAll();
+          document.getElementById("contactBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        listEl.appendChild(btn);
+      });
+
+      const currentServiceName = t.services[selectedIndex] || t.services[0];
+      document.getElementById("selectedServiceBox").textContent = t.selectedPrefix + currentServiceName;
+    }
+
+    function setLang(lang) {
+      if (translations[lang]) {
+        currentLang = lang;
+        renderAll();
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
 
